@@ -1,0 +1,37 @@
+# config_collector.yaml - Pipeline Configuration Template
+
+search:
+  queries:
+    - "Machine Learning Engineer"
+    - "AI Engineer"
+    - "Computer Vision Engineer"
+    - "Deep Learning Engineer"
+    - "AI Research Scientist"
+  locations:
+    - "Chicago, IL"
+    - "United States"  # Flagged as remote search
+  sites:
+    - "indeed"
+    - "linkedin"
+  results_per_query: 25
+  days_old: 7  # Maximum posting age in days
+  country_indeed: "USA"
+
+ollama:
+  url: "http://127.0.0.1:11434/api/generate"
+  model: "qwen3:8b"
+  timeout_seconds: 45
+
+candidate_profile:
+  expertise:
+    - "Deep Learning & Computer Vision architectures (PyTorch, OpenCV, CNNs, Transformers, Self-Attention)"
+    - "Generative AI, multimodal synthesis, feature fusion, and diffusion models"
+    - "Retrieval-Augmented Generation (RAG) pipelines, local LLM evaluation, and agentic workflows"
+    - "High-performance Linux multi-GPU compute environments"
+  min_fit_score_html: 5  # Only listings scored >= 5 are shown in the HTML portal
+
+output:
+  directory: "data_folder/output"
+  summary_markdown: "target_jobs_briefing.md"
+  interactive_html: "target_jobs_portal.html"
+  raw_csv: "collected_raw_jobs.csv"

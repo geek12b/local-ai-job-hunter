@@ -1,0 +1,18 @@
+# Python bytecode & environments
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.env
+
+# Pipeline output data & personal scrapings
+data_folder/
+*.csv
+target_jobs_portal.html
+target_jobs_briefing.md
+
+# OS / Editor metadata
+.DS_Store
+.vscode/
+.idea/
