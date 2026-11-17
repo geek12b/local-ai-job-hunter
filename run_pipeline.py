@@ -377,7 +377,7 @@ def generate_html_portal(df: pd.DataFrame, out_path: str, min_score: int = 5):
   </header>
 """
 
-    for _, r in display_df.iterrows():
+    for idx, r in display_df.reset_index(drop=True).iterrows():
         score = int(r.get("fit_score", 0))
         score_class = "badge-high" if score >= 8 else ("badge-mid" if score >= 6 else "badge-info")
         url = r.get("job_url", "#")
@@ -413,7 +413,9 @@ def generate_html_portal(df: pd.DataFrame, out_path: str, min_score: int = 5):
       <div class="description-view">{desc}</div>
     </details>
 
-    <div class="actions">
+    <div class="actions" style="gap: 10px; align-items: center;">
+      <span id="status_{idx}" style="font-size: 12px; color: #94a3b8;"></span>
+      <button class="apply-button" style="background: #10b981; border: none; cursor: pointer;" onclick="tailorCV('{url}', 'status_{idx}')">Tailor CV</button>
       <a class="apply-button" href="{url}" target="_blank">View Listing &rarr;</a>
     </div>
   </div>
@@ -421,6 +423,30 @@ def generate_html_portal(df: pd.DataFrame, out_path: str, min_score: int = 5):
 
     html += """
 </div>
+<script>
+async function tailorCV(jobUrl, statusId) {
+  const el = document.getElementById(statusId);
+  el.textContent = "Tailoring CV with local LLM...";
+  el.style.color = "#38bdf8";
+  try {
+    const res = await fetch("/api/tailor", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({job_url: jobUrl})
+    });
+    const data = await res.json();
+    if (res.ok) {
+      el.innerHTML = `<a href="/download/${data.filename}" target="_blank" style="color: #34d399; font-weight: bold; text-decoration: underline;">Generated: ${data.filename}</a>`;
+    } else {
+      el.textContent = "Error: " + (data.detail || "Failed to tailor CV");
+      el.style.color = "#f87171";
+    }
+  } catch (err) {
+    el.textContent = "Server offline. Run python3 server.py";
+    el.style.color = "#f87171";
+  }
+}
+</script>
 </body>
 </html>
 """

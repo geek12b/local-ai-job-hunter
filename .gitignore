@@ -16,3 +16,8 @@ target_jobs_briefing.md
 .DS_Store
 .vscode/
 .idea/
+
+# Tailored outputs and base CVs
+CV/
+tailored_cvs/
+*.pdf
